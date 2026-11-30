@@ -2,12 +2,7 @@
 
 Une status line colorée pour [Claude Code](https://docs.claude.com/en/docs/claude-code) sous Windows, écrite en PowerShell pur — aucune dépendance.
 
-```
-🤖 Opus 5.5 │ 📁 demo │ 🌿 main
-🧠 ctx ████░░░░░░ 42%
-⏳ 5h  ██████░░░░ 63% · 2h14
-📅 7j 💀 █████████░ 87% · 3j4h
-```
+![Aperçu de la status line : modèle, dossier, branche, contexte, limites 5h et 7j](docs/statusline.png)
 
 ## Ce qu'elle affiche
 
