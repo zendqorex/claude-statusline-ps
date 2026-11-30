@@ -56,6 +56,28 @@ Le script copie `statusline.ps1` dans `%USERPROFILE%\.claude\` et ajoute le bloc
 
 3. Redémarrez Claude Code.
 
+## Application de bureau Claude (onglet Code)
+
+L'app de bureau n'utilise pas le `statusLine` de `settings.json`. Pour elle, le dossier [`statusline-desktop/`](statusline-desktop) contient un plugin qui affiche les mêmes 4 lignes juste au-dessus de la zone de saisie (et fonctionne aussi dans le terminal).
+
+Installation, au choix :
+
+- **Dans l'app de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** avec `zendqorex/claude-statusline-ps`, puis **Add plugin** sur `statusline-desktop`.
+- **Dans une session Claude Code en terminal** :
+
+  ```
+  /plugin install statusline-desktop --marketplace zendqorex/claude-statusline-ps
+  ```
+
+  Répondez `y` pour ajouter la marketplace, puis choisissez la portée *user* pour l'avoir dans toutes vos sessions.
+- **Depuis un shell** :
+
+  ```powershell
+  claude plugin install statusline-desktop --marketplace zendqorex/claude-statusline-ps
+  ```
+
+Les barres `5h` / `7j` affichent `n/a` jusqu'à la première réponse de la session.
+
 ## Tester sans Claude Code
 
 ```powershell

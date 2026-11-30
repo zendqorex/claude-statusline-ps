@@ -1,0 +1,11 @@
+{
+  "name": "zendqorex-statusline",
+  "owner": { "name": "zendqorex" },
+  "plugins": [
+    {
+      "name": "statusline-desktop",
+      "source": "./statusline-desktop",
+      "description": "Status line (modèle, dossier, branche, contexte, limites 5h/7j) au-dessus du prompt, y compris dans l'app de bureau"
+    }
+  ]
+}
