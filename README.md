@@ -2,7 +2,7 @@
 
 Une status line colorée pour [Claude Code](https://docs.claude.com/en/docs/claude-code) sous Windows, écrite en PowerShell pur — aucune dépendance.
 
-![Aperçu de la barre dans l'app de bureau : modèle, dossier, branche, contexte, limites 5h et 7j avec heure de remise à zéro](docs/statusline.png)
+![Aperçu de la barre dans l'app de bureau : modèle, dossier, branche, contexte, limites 5h et 7j avec heure de remise à zéro](docs/barre-statut.png)
 
 ## Ce qu'elle affiche
 
