@@ -1,19 +1,23 @@
-# Claude Code Status Line (PowerShell)
+# Claude Code Status Line (Windows)
 
-Une status line colorée pour [Claude Code](https://docs.claude.com/en/docs/claude-code) sous Windows, écrite en PowerShell pur — aucune dépendance.
+Une barre d'état colorée pour [Claude Code](https://docs.claude.com/en/docs/claude-code) sous Windows, sans dépendance. Deux versions :
+
+- **App de bureau** : le plugin [`barre-statut/`](barre-statut), au-dessus de la zone de saisie (image ci-dessous).
+- **Terminal** : le script PowerShell [`statusline.ps1`](statusline.ps1).
 
 ![Aperçu de la barre dans l'app de bureau : modèle, dossier, branche, contexte, limites 5h et 7j avec heure de remise à zéro](docs/barre-statut.png)
 
 ## Ce qu'elle affiche
 
-| Ligne | Contenu |
-|-------|---------|
-| 1 | Modèle actif · dossier courant · branche Git (ou hash court en HEAD détachée) |
-| 2 | Remplissage de la fenêtre de contexte |
-| 3 | Utilisation de la limite **5 heures** + temps restant avant reset |
-| 4 | Utilisation de la limite **7 jours** + temps restant (💀 au-delà de 80 %) |
+| Ligne | App de bureau (`barre-statut`) | Terminal (`statusline.ps1`) |
+|-------|--------------------------------|-----------------------------|
+| 🤖 | Modèle · dossier · branche Git | Pareil (hash court si HEAD détachée) |
+| 🧠 | Contexte utilisé | Pareil |
+| ⏳ 5h | Limite **5 heures** · temps restant · heure de reset | Limite **5 heures** · temps restant |
+| 📅 7j | Limite **7 jours** · temps restant · date et heure de reset | Limite **7 jours** · temps restant |
 
-Couleurs des barres : 🟢 < 50 % · 🟠 50–79 % · 🔴 ≥ 80 %.
+Couleurs des barres : 🟢 < 50 % · 🟡 50–79 % (🟠 dans le terminal) · 🔴 ≥ 80 %.
+💀 à partir de 80 % : sur toutes les barres dans l'app, sur la ligne 7j dans le terminal.
 Si une donnée n'est pas fournie par Claude Code, la ligne affiche `n/a`.
 
 ## Prérequis
@@ -23,7 +27,29 @@ Si une donnée n'est pas fournie par Claude Code, la ligne affiche `n/a`.
 - `git` dans le PATH (optionnel, pour la branche)
 - Un terminal qui gère les couleurs ANSI 256 et les emojis (Windows Terminal recommandé)
 
-## Installation
+## Installation dans l'app de bureau (onglet Code)
+
+L'app de bureau n'utilise pas le `statusLine` de `settings.json`. Pour elle, le dossier [`barre-statut/`](barre-statut) contient un plugin qui affiche les mêmes 4 lignes, avec en plus l'heure de remise à zéro des limites, juste au-dessus de la zone de saisie. Il reste masqué dans le terminal, qui a déjà sa status line.
+
+Installation, au choix :
+
+- **Dans l'app de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** avec `zendqorex/claude-statusline-ps`, puis **Add plugin** sur `barre-statut`.
+- **Dans une session Claude Code en terminal** :
+
+  ```
+  /plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
+  ```
+
+  Répondez `y` pour ajouter la marketplace, puis choisissez la portée *user* pour l'avoir dans toutes vos sessions.
+- **Depuis un shell** :
+
+  ```powershell
+  claude plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
+  ```
+
+Les barres `5h` / `7j` affichent `n/a` jusqu'à la première réponse de la session.
+
+## Installation dans le terminal
 
 ### Automatique
 
@@ -51,29 +77,7 @@ Le script copie `statusline.ps1` dans `%USERPROFILE%\.claude\` et ajoute le bloc
 
 3. Redémarrez Claude Code.
 
-## Application de bureau Claude (onglet Code)
-
-L'app de bureau n'utilise pas le `statusLine` de `settings.json`. Pour elle, le dossier [`barre-statut/`](barre-statut) contient un plugin qui affiche les mêmes 4 lignes, avec en plus l'heure de remise à zéro des limites, juste au-dessus de la zone de saisie. Il reste masqué dans le terminal, qui a déjà sa status line.
-
-Installation, au choix :
-
-- **Dans l'app de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** avec `zendqorex/claude-statusline-ps`, puis **Add plugin** sur `barre-statut`.
-- **Dans une session Claude Code en terminal** :
-
-  ```
-  /plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
-  ```
-
-  Répondez `y` pour ajouter la marketplace, puis choisissez la portée *user* pour l'avoir dans toutes vos sessions.
-- **Depuis un shell** :
-
-  ```powershell
-  claude plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
-  ```
-
-Les barres `5h` / `7j` affichent `n/a` jusqu'à la première réponse de la session.
-
-## Tester sans Claude Code
+## Tester le script du terminal sans Claude Code
 
 ```powershell
 Get-Content .\examples\sample-input.json -Raw | powershell -NoProfile -ExecutionPolicy Bypass -File .\statusline.ps1
@@ -81,7 +85,9 @@ Get-Content .\examples\sample-input.json -Raw | powershell -NoProfile -Execution
 
 ## Personnalisation
 
-Les couleurs (codes ANSI 256) sont définies en haut de `statusline.ps1` :
+**App de bureau** : les couleurs et les seuils sont dans les fonctions `couleur` et `couleurCase` de [`barre-statut/hooks/register.tsx`](barre-statut/hooks/register.tsx).
+
+**Terminal** : les couleurs (codes ANSI 256) sont en haut de `statusline.ps1` :
 
 ```powershell
 $GREEN = 71; $ORANGE = 208; $RED = 167; $DIM = 238; $BLUE = 75; $YELLOW = 220; $GRAY = 245; $WHITE = 255
