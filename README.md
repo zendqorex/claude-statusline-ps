@@ -53,22 +53,22 @@ Le script copie `statusline.ps1` dans `%USERPROFILE%\.claude\` et ajoute le bloc
 
 ## Application de bureau Claude (onglet Code)
 
-L'app de bureau n'utilise pas le `statusLine` de `settings.json`. Pour elle, le dossier [`statusline-desktop/`](statusline-desktop) contient un plugin qui affiche les mêmes 4 lignes juste au-dessus de la zone de saisie (et fonctionne aussi dans le terminal).
+L'app de bureau n'utilise pas le `statusLine` de `settings.json`. Pour elle, le dossier [`barre-statut/`](barre-statut) contient un plugin qui affiche les mêmes 4 lignes, avec en plus l'heure de remise à zéro des limites, juste au-dessus de la zone de saisie. Il reste masqué dans le terminal, qui a déjà sa status line.
 
 Installation, au choix :
 
-- **Dans l'app de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** avec `zendqorex/claude-statusline-ps`, puis **Add plugin** sur `statusline-desktop`.
+- **Dans l'app de bureau** : cliquez sur **+** à côté de la zone de saisie → **Plugins** → **Add marketplace** avec `zendqorex/claude-statusline-ps`, puis **Add plugin** sur `barre-statut`.
 - **Dans une session Claude Code en terminal** :
 
   ```
-  /plugin install statusline-desktop --marketplace zendqorex/claude-statusline-ps
+  /plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
   ```
 
   Répondez `y` pour ajouter la marketplace, puis choisissez la portée *user* pour l'avoir dans toutes vos sessions.
 - **Depuis un shell** :
 
   ```powershell
-  claude plugin install statusline-desktop --marketplace zendqorex/claude-statusline-ps
+  claude plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
   ```
 
 Les barres `5h` / `7j` affichent `n/a` jusqu'à la première réponse de la session.
