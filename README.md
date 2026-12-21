@@ -1,5 +1,8 @@
 # Claude Code Status Line (Windows)
 
+> ⭐ **Status Bar Pro** : 6 thèmes, alertes « limite proche », mode compact, anglais/français, macOS/Linux et app de bureau, installation en une commande.
+> 👉 [gerelie.gumroad.com/l/status-bar-pro](https://gerelie.gumroad.com/l/status-bar-pro)
+
 Une barre d'état colorée pour [Claude Code](https://docs.claude.com/en/docs/claude-code) sous Windows, sans dépendance. Deux versions :
 
 - **App de bureau** : le plugin [`barre-statut/`](barre-statut), au-dessus de la zone de saisie (image ci-dessous).
