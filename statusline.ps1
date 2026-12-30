@@ -5,7 +5,7 @@ $esc = [char]27
 function U($cp) { [char]::ConvertFromUtf32($cp) }
 function C($n, $t) { "$esc[38;5;${n}m$t$esc[0m" }
 
-$GREEN = 71; $ORANGE = 208; $RED = 167; $DIM = 238; $BLUE = 75; $YELLOW = 220; $GRAY = 245; $WHITE = 255
+$GREEN = 71; $ORANGE = 208; $RED = 167; $DIM = 238; $BLUE = 75; $GRAY = 245; $WHITE = 255
 
 function Level-Color($p) {
     if ($p -ge 80) { return $RED }
