@@ -14,14 +14,14 @@ Une barre d'état colorée pour [Claude Code](https://docs.claude.com/en/docs/cl
 
 | Ligne | App de bureau (`barre-statut`) | Terminal (`statusline.ps1`) |
 |-------|--------------------------------|-----------------------------|
-| 🤖 | Modèle · dossier · branche Git | Pareil (hash court si HEAD détachée) |
+| 🤖 | Modèle · dossier · branche Git | Pareil, avec le hash court si HEAD est détachée (rien dans l'app) |
 | 🧠 | Contexte utilisé | Pareil |
 | ⏳ 5h | Limite **5 heures** · temps restant · heure de reset | Limite **5 heures** · temps restant |
 | 📅 7j | Limite **7 jours** · temps restant · date et heure de reset | Limite **7 jours** · temps restant |
 
 Couleurs des barres : 🟢 < 50 % · 🟡 50–79 % (🟠 dans le terminal) · 🔴 ≥ 80 %.
 💀 à partir de 80 % : sur toutes les barres dans l'app, sur la ligne 7j dans le terminal.
-Si une donnée n'est pas fournie par Claude Code, la ligne affiche `n/a`.
+Si une donnée n'est pas fournie par Claude Code, la ligne affiche `n/a`. C'est le cas des limites `5h` / `7j` avant la première réponse de la session, et sans abonnement claude.ai (Pro, Max ou Ultra).
 
 ## Prérequis
 
@@ -50,8 +50,6 @@ Installation, au choix :
   claude plugin install barre-statut --marketplace zendqorex/claude-statusline-ps
   ```
 
-Les barres `5h` / `7j` affichent `n/a` jusqu'à la première réponse de la session.
-
 ## Installation dans le terminal
 
 ### Automatique
@@ -62,7 +60,7 @@ cd claude-statusline-ps
 powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-Le script copie `statusline.ps1` dans `%USERPROFILE%\.claude\` et ajoute le bloc `statusLine` à `settings.json` (une copie `settings.json.bak` est créée).
+Le script copie `statusline.ps1` dans `%USERPROFILE%\.claude\` et ajoute le bloc `statusLine` à `settings.json`, ou remplace celui qui s'y trouve. Si `settings.json` existait déjà, une copie `settings.json.bak` est créée. Redémarrez ensuite Claude Code.
 
 ### Manuelle
 
@@ -86,9 +84,11 @@ Le script copie `statusline.ps1` dans `%USERPROFILE%\.claude\` et ajoute le bloc
 Get-Content .\examples\sample-input.json -Raw | powershell -NoProfile -ExecutionPolicy Bypass -File .\statusline.ps1
 ```
 
+L'exemple ne contient pas d'heure de remise à zéro : le temps restant n'apparaît donc pas.
+
 ## Personnalisation
 
-**App de bureau** : les couleurs et les seuils sont dans les fonctions `couleur` et `couleurCase` de [`barre-statut/hooks/register.tsx`](barre-statut/hooks/register.tsx).
+**App de bureau** : les couleurs et les seuils sont dans les fonctions `couleur` et `couleurCase` de [`barre-statut/hooks/register.tsx`](barre-statut/hooks/register.tsx). Le seuil du 💀 est à part, dans la fonction `ligne`.
 
 **Terminal** : les couleurs (codes ANSI 256) sont en haut de `statusline.ps1` :
 
@@ -96,7 +96,7 @@ Get-Content .\examples\sample-input.json -Raw | powershell -NoProfile -Execution
 $GREEN = 71; $ORANGE = 208; $RED = 167; $DIM = 238; $BLUE = 75; $YELLOW = 220; $GRAY = 245; $WHITE = 255
 ```
 
-Les seuils se règlent dans la fonction `Level-Color`.
+Les seuils se règlent dans la fonction `Level-Color`, sauf celui du 💀, dans la fonction `Meter`.
 
 ## Licence
 
