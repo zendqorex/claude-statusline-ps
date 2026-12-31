@@ -93,7 +93,7 @@ Get-Content .\examples\sample-input.json -Raw | powershell -NoProfile -Execution
 **Terminal** : les couleurs (codes ANSI 256) sont en haut de `statusline.ps1` :
 
 ```powershell
-$GREEN = 71; $ORANGE = 208; $RED = 167; $DIM = 238; $BLUE = 75; $YELLOW = 220; $GRAY = 245; $WHITE = 255
+$GREEN = 71; $ORANGE = 208; $RED = 167; $DIM = 238; $BLUE = 75; $GRAY = 245; $WHITE = 255
 ```
 
 Les seuils se règlent dans la fonction `Level-Color`.
